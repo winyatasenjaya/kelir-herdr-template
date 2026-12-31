@@ -97,6 +97,19 @@ Kalau skripnya `sh` (Git Bash), tambahkan ini setelah `input=$(cat)`:
 printf '%s' "$input" | powershell -NoProfile -ExecutionPolicy Bypass -File "$HOME/.config/herdr-app/mods/board/usage-hook.ps1"
 ```
 
+Kalau skripnya Node (`.js` atau `.cjs`), tambahkan ini setelah JSON dari stdin dibaca. Di contoh ini JSON-nya ada di `input`:
+
+```js
+try {
+  const hook = require('node:path').join(require('node:os').homedir(), '.config/herdr-app/mods/board/usage-hook.ps1');
+  require('node:child_process').execFileSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', hook], { input, stdio: ['pipe', 'ignore', 'ignore'] });
+} catch {
+  // Hook gagal: status line tetap jalan.
+}
+```
+
+Untuk file `.mjs`, `require` tidak tersedia, jadi pakai `import` untuk ketiga modul itu.
+
 Setelah itu kirim satu pesan di Claude Code, nanti angkanya muncul. Biayanya dihitung pakai harga API, jadi kalau kamu langganan, itu bukan tagihan sungguhan. Kuota juga cuma ada di akun langganan.
 
 ## Uninstall
