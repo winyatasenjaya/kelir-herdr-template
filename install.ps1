@@ -31,16 +31,20 @@ $hook = (Join-Path $dest 'mods\board\usage-hook.ps1') -replace '\\', '/'
 $claude = Join-Path $env:USERPROFILE '.claude'
 $called = Get-ChildItem -Path (Join-Path $claude '*') -Include 'settings.json', '*.ps1', '*.sh', '*.js', '*.cjs', '*.mjs' -File -ErrorAction SilentlyContinue |
     Select-String -SimpleMatch -Pattern 'usage-hook.' -Quiet
-if ($called -contains $true) {
-    Write-Host 'Status line Claude Code sudah memanggil usage-hook.'
-} else {
+# Dipanggil paling akhir, setelah keluaran herdr-app: di tengah keluaran, petunjuk ini mudah terlewat.
+function Write-StatusLineHint {
+    if ($called -contains $true) {
+        Write-Host 'Status line Claude Code sudah memanggil usage-hook.'
+        return
+    }
     Write-Host ''
-    Write-Host 'Biaya dan kuota Claude: Claude Code harus memanggil usage-hook.ps1 dari status line-nya.'
+    Write-Host 'SATU LANGKAH LAGI: kartu biaya dan kuota Claude di panel Board masih kosong sampai'
+    Write-Host 'Claude Code memanggil usage-hook.ps1 dari status line-nya.'
     Write-Host "- Belum punya status line: tambahkan ini ke $(Join-Path $claude 'settings.json')"
     Write-Host ('  "statusLine": { "type": "command", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"' + $hook + '\" -Line" }')
     Write-Host '- Sudah punya skrip PowerShell: tambahkan ini setelah JSON dari stdin dibaca (di sini ke $raw)'
     Write-Host "  & '$($hook -replace "'", "''")' -Json `$raw"
-    Write-Host "Claude Code di dalam WSL: lihat README.md bagian 'Biaya dan kuota Claude'."
+    Write-Host "Skrip sh atau Node, dan Claude Code di dalam WSL: lihat README.md bagian 'Biaya dan kuota Claude'."
     Write-Host ''
 }
 
@@ -48,6 +52,7 @@ $found = Get-Command herdr-app -CommandType Application -ErrorAction SilentlyCon
 $app = if ($found) { $found.Path } else { Join-Path $env:LOCALAPPDATA 'Programs\herdr-app\herdr-app.exe' }
 if (-not (Test-Path -LiteralPath $app)) {
     Write-Host 'herdr-app tidak ditemukan: buka Herdr lalu pilih layout Kelir (Ctrl+Shift+L).'
+    Write-StatusLineHint
     exit 0
 }
 
@@ -72,3 +77,4 @@ if ((Invoke-HerdrApp 'do', 'layout.switch', '--name', 'board') -and
 } else {
     Write-Host 'Herdr belum terbuka: buka Herdr lalu pilih layout Kelir (Ctrl+Shift+L).'
 }
+Write-StatusLineHint

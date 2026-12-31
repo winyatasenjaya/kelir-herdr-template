@@ -445,6 +445,9 @@ export default class Board extends View {
         .child(v_flex().flex_1().min_w(0).gap(5).pt(2).children(u.rows.slice(0, 4).map((r) => h_flex().gap(6).text_size(10.5)
           .child(div().flex_1().min_w(0).truncate().text_color(t.muted).child(`sesi ${r.name}`))
           .child(div().flex_none().text_color(t.foreground).child(money(r.cost)))))))
+      // Belum ada data: petunjuknya memakai lebar kartu dan boleh membungkus, supaya tidak terpotong.
+      .when(!u.at, (el) => el.child(div().w_full().text_size(10.5).text_color(t.dim)
+        .child("Cara menyambungkan: README Kelir, bagian \"Biaya dan kuota Claude\".")))
       .when(u.quota.length > 0, (el) => el
         .child(div().h(1).bg(PAPER ? t.foreground : t.border))
         .child(this.title(t, "KUOTA CLAUDE", LIME))
