@@ -1,0 +1,2 @@
+# Git di Windows bisa mengubah akhir baris; skrip sh yang ber-CRLF tidak jalan di WSL dan Git Bash.
+*.sh text eol=lf

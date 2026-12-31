@@ -1,0 +1,7 @@
+{
+  "place": "none",
+  "title": "Board",
+  "palette": [
+    { "title": "Board: tampilkan / sembunyikan", "command": "layout.toggle", "args": { "id": "board" }, "words": "board worker panel agents" }
+  ]
+}

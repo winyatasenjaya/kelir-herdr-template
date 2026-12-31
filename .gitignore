@@ -1,0 +1,5 @@
+.DS_Store
+*.svg.tmp
+# Dibuat oleh herdr-app check.
+mods/*/gpui-kit.d.ts
+mods/*/jsconfig.json
