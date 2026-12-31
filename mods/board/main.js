@@ -442,9 +442,10 @@ export default class Board extends View {
           .child(div().text_size(22).font_bold().text_color(pen(t, PINK)).child(u.at ? `≈${money(u.total)}` : "–"))
           .child(div().text_size(10.5).text_color(t.muted).truncate().child(u.at ? `${u.rows.length} sesi · harga API` : "status line belum terhubung"))
           .when(Boolean(u.opencode), (el) => el.child(div().text_size(10.5).text_color(t.muted).truncate().child(u.opencode))))
-        .child(v_flex().flex_1().min_w(0).gap(5).pt(2).children(u.rows.slice(0, 4).map((r) => h_flex().gap(6).text_size(10.5)
+        // Tanpa sesi, kolom ini tidak dibuat supaya tulisan di kiri memakai lebar kartu.
+        .when(u.rows.length > 0, (el) => el.child(v_flex().flex_1().min_w(0).gap(5).pt(2).children(u.rows.slice(0, 4).map((r) => h_flex().gap(6).text_size(10.5)
           .child(div().flex_1().min_w(0).truncate().text_color(t.muted).child(`sesi ${r.name}`))
-          .child(div().flex_none().text_color(t.foreground).child(money(r.cost)))))))
+          .child(div().flex_none().text_color(t.foreground).child(money(r.cost))))))))
       // Belum ada data: petunjuknya memakai lebar kartu dan boleh membungkus, supaya tidak terpotong.
       .when(!u.at, (el) => el.child(div().w_full().text_size(10.5).text_color(t.dim)
         .child("Cara menyambungkan: README Kelir, bagian \"Biaya dan kuota Claude\".")))
