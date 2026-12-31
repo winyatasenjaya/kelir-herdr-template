@@ -29,7 +29,7 @@ Unblock-File -LiteralPath (Join-Path $dest 'mods\board\usage-hook.ps1') -ErrorAc
 # Garis miring biasa: Claude Code menjalankan status line lewat Git Bash kalau ada, dan Git Bash memakan "\".
 $hook = (Join-Path $dest 'mods\board\usage-hook.ps1') -replace '\\', '/'
 $claude = Join-Path $env:USERPROFILE '.claude'
-$called = Get-ChildItem -Path (Join-Path $claude '*') -Include 'settings.json', '*.ps1', '*.sh' -File -ErrorAction SilentlyContinue |
+$called = Get-ChildItem -Path (Join-Path $claude '*') -Include 'settings.json', '*.ps1', '*.sh', '*.js', '*.cjs', '*.mjs' -File -ErrorAction SilentlyContinue |
     Select-String -SimpleMatch -Pattern 'usage-hook.' -Quiet
 if ($called -contains $true) {
     Write-Host 'Status line Claude Code sudah memanggil usage-hook.'
