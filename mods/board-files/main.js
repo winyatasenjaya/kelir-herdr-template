@@ -1,3 +1,5 @@
+// Diubah untuk Kelir dari mod "files" bawaan Herdr 0.1.21 (https://herdr.dev, lisensi Apache-2.0):
+// ditambah tombol × untuk menyembunyikan panel; ikonnya dibaca dari folder mod ini.
 // A lazy file browser for the focused pane's folder, with bounded read-only previews.
 import { View, div, svg } from "gpui-kit";
 import { v_flex, h_flex, Editor, EditorState } from "gpui-base";

@@ -17,7 +17,7 @@ di baris atas. Ada mode terang ("kertas dan tinta") dan mode gelap.
 
 ## Pasang
 
-Buka Herdr sekali dulu, salin folder ini ke mesin tujuan, lalu jalankan dari dalam folder ini:
+Buka Herdr sekali dulu, clone atau unduh repo ini, lalu jalankan dari dalam foldernya:
 
 **macOS atau Linux**
 
@@ -121,9 +121,8 @@ Hapus dari folder pengaturan Herdr: `layouts/board.json`, `themes/board.json`,
   ditambah pemeriksaan kecocokan untuk PowerShell 5.1. Di PC Windows sungguhan belum pernah.
 - Di Windows, CPU dan RAM dibaca tiap 30 detik (di macOS dan Linux 15 detik), karena tiap bacaan
   memulai PowerShell, yang jauh lebih berat daripada `ps`. Hanya selama panel Worker terlihat.
-- Dibuat dari layout `main` Herdr 0.1.21 dan memakai mod bawaan `sheet-side` dan `sheet-pane`.
-  `board-tabs`, `board-files` dan `board-changes` adalah salinan `sheet-tabs`, `files` dan `changes`
-  0.1.21 (dengan tombol Board dan tombol ×); salinan ini tidak ikut diperbarui oleh Herdr.
+- Memakai mod bawaan `sheet-side` dan `sheet-pane`. Salinan mod Herdr di sini (lihat Lisensi) tetap
+  di versi 0.1.21 dan tidak ikut diperbarui oleh Herdr.
 - Untuk PR dan Issue, mod `board` menjalankan `git remote get-url origin` di folder tiap terminal
   lokal, lalu `glab` (GitLab) atau `gh` (GitHub) untuk membaca daftar yang terbuka. Hanya membaca,
   tiap 5 menit selama jendela terlihat. Klik kartu membuka URL-nya di browser.
@@ -133,3 +132,20 @@ Hapus dari folder pengaturan Herdr: `layouts/board.json`, `themes/board.json`,
 - `preview.png` dan `preview-terang.png` adalah foto Herdr yang dibuka terpisah, dengan project, agent,
   biaya, dan kuota contoh.
   Yang asli hanya angka CPU dan RAM mesin yang dipakai memotret.
+
+## Lisensi
+
+Kelir dibagikan dengan lisensi Apache-2.0, lihat `LICENSE`. Ini bukan proyek resmi Herdr.
+
+Sebagian isinya berasal dari [Herdr](https://herdr.dev) 0.1.21, yang juga berlisensi Apache-2.0:
+
+| Di sini | Asalnya di Herdr | Yang diubah |
+| --- | --- | --- |
+| `mods/board-tabs` | mod `sheet-tabs` | tombol Board dan terang/gelap; baris tab diganti nama project dan tab yang tampil |
+| `mods/board-files`, `mods/board-changes` | mod `files` dan `changes` | tombol × |
+| `layouts/board.json` | layout `main` | sidebar, baris atas, dan panel kanan |
+| `themes/board-dark.json` | tema `atom-one-dark` | satu warna (bright black) |
+| `mods/board`, `mods/workers` | beberapa fungsi kecil dari mod `agents`, `sheet-tabs`, dan `sheet-side` | selebihnya ditulis untuk Kelir |
+
+Ikon panah, file, folder, dan Changes berasal dari [Lucide](https://lucide.dev), diambil dari Herdr;
+lisensinya di `licenses/LICENSE-Lucide.txt`.

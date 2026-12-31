@@ -1,3 +1,5 @@
+// Diubah untuk Kelir dari mod "changes" bawaan Herdr 0.1.21 (https://herdr.dev, lisensi Apache-2.0):
+// ditambah tombol × untuk menyembunyikan panel.
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex, InputState, Input, Scrollbar, v_virtual_list } from "gpui-base";
 import { spaces, panes, focused, exec, readTextFile, watchFolder, theme, settings, window, props, run } from "herdr";

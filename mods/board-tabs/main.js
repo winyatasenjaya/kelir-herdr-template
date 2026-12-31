@@ -1,3 +1,5 @@
+// Diubah untuk Kelir dari mod "sheet-tabs" bawaan Herdr 0.1.21 (https://herdr.dev, lisensi Apache-2.0):
+// ditambah tombol tampilan Board dan terang/gelap; baris tab diganti nama project dan tab yang tampil.
 import { View, div, svg, image, PathBuilder, Background } from "gpui-kit";
 import { Button, h_flex, v_flex, ScrollHandle } from "gpui-base";
 import { agents, spaces, panes, checking, appHome, readTextFile, writeTextFile, notify, run, openOverlay, closeOverlay, props, theme, window, shared, setShared, layout, settings } from "herdr";
